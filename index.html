@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drinky Party 🍺</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-1: #0f172a;
+      --bg-2: #1e1b4b;
+      --accent: #7c3aed;
+      --accent-2: #22d3ee;
+      --accent-3: #f97316;
+      --glass: rgba(255, 255, 255, 0.1);
+      --glass-strong: rgba(255, 255, 255, 0.2);
+      --text: #f8fafc;
+      --muted: rgba(248, 250, 252, 0.7);
+      --shadow: 0 30px 60px rgba(15, 23, 42, 0.45);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top left, #4f46e5 0%, transparent 45%),
+        radial-gradient(circle at top right, #22d3ee 0%, transparent 40%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      min-height: 100vh;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .container {
+      position: relative;
+      min-height: 100vh;
+      padding: 32px 20px 60px;
+      z-index: 2;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.2), transparent 40%),
+        radial-gradient(circle at 80% 0%, rgba(34, 211, 238, 0.2), transparent 35%),
+        radial-gradient(circle at 50% 100%, rgba(249, 115, 22, 0.15), transparent 35%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 100px);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      border-radius: var(--radius-lg);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* ===== ÉCRAN D'ACCUEIL ===== */
+    .home-content {
+      max-width: 960px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .app-logo {
+      font-size: 6.5rem;
+      filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.35));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0) rotate(-4deg);
+      }
+      50% {
+        transform: translateY(-14px) rotate(4deg);
+      }
+    }
+
+    .app-name {
+      font-size: clamp(2.6rem, 5vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      background: linear-gradient(120deg, #f97316, #7c3aed, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .app-tagline {
+      font-size: 1.2rem;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 22px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .primary-btn {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      color: #0f172a;
+      box-shadow: 0 12px 30px rgba(34, 211, 238, 0.3);
+    }
+
+    .secondary-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .primary-btn:hover,
+    .secondary-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .home-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .warning {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.9), rgba(239, 68, 68, 0.9));
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 20px 40px rgba(239, 68, 68, 0.35);
+    }
+
+    .warning-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .games-selection {
+      display: grid;
+      gap: 16px;
+    }
+
+    .game-btn {
+      background: rgba(255, 255, 255, 0.95);
+      border: none;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(15, 23, 42, 0.35);
+    }
+
+    .game-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(124, 58, 237, 0.15), transparent);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .game-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.4);
+    }
+
+    .game-btn:hover::after {
+      opacity: 1;
+    }
+
+    .game-btn-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .game-btn-title {
+      font-size: 1.6rem;
+      color: #4f46e5;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .game-btn-desc {
+      color: #475569;
+      font-weight: 500;
+    }
+
+    /* ===== MENU PICOLO ===== */
+    .menu-content,
+    .setup-content,
+    .game-content,
+    .pmu-content {
+      width: 100%;
+      max-width: 980px;
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      margin-bottom: 24px;
+    }
+
+    .menu-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      text-shadow: 0 12px 24px rgba(15, 23, 42, 0.4);
+    }
+
+    .back-btn {
+      background: rgba(15, 23, 42, 0.35);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .mode-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 2px solid transparent;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(124, 58, 237, 0.5);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+
+    .mode-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #4f46e5;
+      margin-bottom: 4px;
+    }
+
+    .mode-desc {
+      color: #475569;
+      font-weight: 500;
+    }
+
+    /* ===== SETUP ===== */
+    .setup-card,
+    .betting-container,
+    .hippodrome,
+    .end-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.35);
+      color: #1e293b;
+    }
+
+    .setup-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #4f46e5;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .player-input {
+      flex: 1;
+      padding: 14px 16px;
+      font-size: 1rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid rgba(79, 70, 229, 0.4);
+      outline: none;
+    }
+
+    .add-btn {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      border: none;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .players-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 24px;
+    }
+
+    .player-tag {
+      background: linear-gradient(120deg, rgba(79, 70, 229, 0.85), rgba(34, 211, 238, 0.8));
+      color: white;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .remove-player {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .start-btn,
+    .next-btn,
+    .race-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 20px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .start-btn {
+      background: linear-gradient(120deg, #22c55e, #22d3ee);
+      color: #0f172a;
+    }
+
+    .next-btn,
+    .race-btn {
+      background: linear-gradient(120deg, #7c3aed, #22d3ee);
+      color: #0f172a;
+    }
+
+    .start-btn:hover,
+    .next-btn:hover,
+    .race-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* ===== PICOLO GAME ===== */
+    .game-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      margin-bottom: 24px;
+    }
+
+    .round-info {
+      font-weight: 700;
+    }
+
+    .card-display {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      text-align: center;
+      min-height: 320px;
+      color: #1e293b;
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.35);
+      margin-bottom: 20px;
+    }
+
+    .card-icon-big {
+      font-size: 4rem;
+      margin-bottom: 12px;
+    }
+
+    .card-category {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #f97316;
+      margin-bottom: 12px;
+    }
+
+    .card-text {
+      font-size: 1.6rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .player-highlight {
+      color: #4f46e5;
+      font-weight: 800;
+    }
+
+    /* ===== PMU ===== */
+    .pmu-phase-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 0 0 20px;
+      text-align: center;
+    }
+
+    .budget-display {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .budget-amount {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: #4f46e5;
+    }
+
+    .horses-betting {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .horse-bet-card {
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+      background: linear-gradient(120deg, rgba(124, 58, 237, 0.9), rgba(34, 211, 238, 0.9));
+      color: white;
+      border: 2px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .horse-bet-card.selected {
+      border-color: #f97316;
+      box-shadow: 0 20px 40px rgba(249, 115, 22, 0.35);
+      transform: translateY(-4px);
+    }
+
+    .bet-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .bet-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.25);
+      color: white;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .hippodrome {
+      overflow-x: auto;
+    }
+
+    .finish-line {
+      text-align: center;
+      font-weight: 800;
+      color: #ef4444;
+      margin-bottom: 16px;
+    }
+
+    .track {
+      min-width: 680px;
+    }
+
+    .lane-track {
+      height: 60px;
+      background: linear-gradient(90deg, #e2e8f0 0 15%, transparent 15% 17%, #e2e8f0 17% 32%, transparent 32% 34%, #e2e8f0 34% 49%, transparent 49% 51%, #e2e8f0 51% 66%, transparent 66% 68%, #e2e8f0 68% 83%, transparent 83% 85%, #e2e8f0 85% 100%);
+      border-radius: var(--radius-sm);
+      border: 2px solid #94a3b8;
+      position: relative;
+    }
+
+    .horse-runner {
+      position: absolute;
+      font-size: 2.6rem;
+      transition: left 0.4s ease;
+    }
+
+    .obstacle-card {
+      position: absolute;
+      width: 44px;
+      height: 60px;
+      background: rgba(15, 23, 42, 0.7);
+      border-radius: 12px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .race-controls {
+      margin-top: 20px;
+    }
+
+    /* ===== FIN ===== */
+    .end-content {
+      max-width: 640px;
+    }
+
+    .trophy-icon {
+      font-size: 6rem;
+      margin-bottom: 12px;
+    }
+
+    .end-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #4f46e5;
+    }
+
+    .end-score {
+      font-size: 4rem;
+      font-weight: 900;
+      color: #f97316;
+      margin: 12px 0;
+    }
+
+    .end-message {
+      color: #475569;
+      margin-bottom: 20px;
+    }
+
+    .end-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .header-bar,
+      .game-top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: var(--radius-lg);
+      }
+
+      .home-content {
+        grid-template-columns: 1fr;
+      }
+
+      .card-text {
+        font-size: 1.3rem;
+      }
+
+      .track {
+        min-width: 520px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+  <div class="container">
+    <!-- ===== PAGE D'ACCUEIL ===== -->
+    <div id="homeScreen" class="screen active">
+      <div class="home-content">
+        <div class="hero">
+          <span class="nav-pill">🎉 Mode soirée activé</span>
+          <div class="app-logo">🍻</div>
+          <h1 class="app-name">Drinky Party</h1>
+          <p class="app-tagline">
+            L'app qui transforme n'importe quelle soirée en mini-festival. Choisis un mode, ajoute les joueurs et lance les défis.
+          </p>
+          <div class="cta-row">
+            <button class="primary-btn" onclick="goToPicoloMenu()">Lancer Picolo</button>
+            <button class="secondary-btn" onclick="goToPMU()">Démarrer PMU</button>
+          </div>
+        </div>
+
+        <div class="home-card glass-card">
+          <div class="warning">
+            <div class="warning-title">⚠️ Attention</div>
+            <p>L'abus d'alcool est dangereux pour la santé. À consommer avec modération. Réservé aux +18 ans.</p>
+          </div>
+
+          <div class="games-selection">
+            <button class="game-btn" onclick="goToPicoloMenu()">
+              <div class="game-btn-content">
+                <div class="game-btn-title">🎲 Picolo</div>
+                <div class="game-btn-desc">6 modes, 30 tours et des règles qui bougent.</div>
+              </div>
+            </button>
+            <button class="game-btn" onclick="goToPMU()">
+              <div class="game-btn-content">
+                <div class="game-btn-title">🏇 PMU</div>
+                <div class="game-btn-desc">Misez, tirez des cartes et vivez la course.</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MENU PICOLO ===== -->
+    <div id="picoloMenuScreen" class="screen">
+      <div class="menu-content">
+        <div class="header-bar">
+          <button class="back-btn" onclick="goToHome()">← Retour</button>
+          <div class="menu-title">Choisis ton mode 🎮</div>
+        </div>
+
+        <div class="modes-grid">
+          <div class="mode-card" onclick="selectPicoloMode('classic')">
+            <div class="mode-title">🎲 Classique</div>
+            <div class="mode-desc">Actions, défis et gorgées.</div>
+          </div>
+          <div class="mode-card" onclick="selectPicoloMode('truth-drink')">
+            <div class="mode-title">🤔 Action ou Shot</div>
+            <div class="mode-desc">Fais-le ou bois.</div>
+          </div>
+          <div class="mode-card" onclick="selectPicoloMode('never-have-i')">
+            <div class="mode-title">🙈 Je n'ai jamais</div>
+            <div class="mode-desc">Le classique intemporel.</div>
+          </div>
+          <div class="mode-card" onclick="selectPicoloMode('most-likely')">
+            <div class="mode-title">👥 Qui est le plus</div>
+            <div class="mode-desc">Votez pour faire boire.</div>
+          </div>
+          <div class="mode-card" onclick="selectPicoloMode('king')">
+            <div class="mode-title">👑 Jeu du Roi</div>
+            <div class="mode-desc">Le roi décide tout.</div>
+          </div>
+          <div class="mode-card" onclick="selectPicoloMode('viral')">
+            <div class="mode-title">🔥 Viral</div>
+            <div class="mode-desc">Défis TikTok & tendances.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SETUP JOUEURS (PICOLO) ===== -->
+    <div id="setupScreen" class="screen">
+      <div class="setup-content">
+        <div class="header-bar">
+          <button class="back-btn" onclick="goToPicoloMenu()">← Retour</button>
+          <div class="menu-title">Participants</div>
+        </div>
+
+        <div class="setup-card">
+          <h2 class="setup-title">Qui joue ? 👥</h2>
+
+          <div class="input-group">
+            <input
+              type="text"
+              id="playerInput"
+              class="player-input"
+              placeholder="Nom du joueur..."
+              onkeypress="handleEnter(event)"
+            />
+            <button class="add-btn" onclick="addPlayer()">Ajouter</button>
+          </div>
+
+          <div class="players-list" id="playersList"></div>
+
+          <button class="start-btn" id="startBtn" onclick="startPicolo()" style="display: none;">
+            C'est parti ! 🚀
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== JEU PICOLO ===== -->
+    <div id="picoloGameScreen" class="screen">
+      <div class="game-content">
+        <div class="game-top-bar">
+          <div class="round-info" id="roundInfo">Tour 1/30</div>
+          <button class="back-btn" onclick="confirmExit()">Quitter ✕</button>
+        </div>
+
+        <div class="card-display">
+          <div class="card-icon-big" id="cardIcon">🎲</div>
+          <div class="card-category" id="cardCategory">Catégorie</div>
+          <div class="card-text" id="cardText">Texte de la carte</div>
+        </div>
+
+        <button class="next-btn" onclick="nextCard()">Suivant →</button>
+      </div>
+    </div>
+
+    <!-- ===== SETUP PMU ===== -->
+    <div id="pmuSetupScreen" class="screen">
+      <div class="setup-content">
+        <div class="header-bar">
+          <button class="back-btn" onclick="goToHome()">← Retour</button>
+          <div class="menu-title">Joueurs PMU</div>
+        </div>
+
+        <div class="setup-card">
+          <h2 class="setup-title">Joueurs PMU 🏇</h2>
+
+          <div class="input-group">
+            <input
+              type="text"
+              id="pmuPlayerInput"
+              class="player-input"
+              placeholder="Nom du joueur..."
+              onkeypress="handlePMUEnter(event)"
+            />
+            <button class="add-btn" onclick="addPMUPlayer()">Ajouter</button>
+          </div>
+
+          <div class="players-list" id="pmuPlayersList"></div>
+
+          <button class="start-btn" id="pmuStartBtn" onclick="startPMU()" style="display: none;">
+            Aux écuries ! 🐎
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PARIS PMU ===== -->
+    <div id="pmuBettingScreen" class="screen">
+      <div class="pmu-content">
+        <div class="header-bar">
+          <button class="back-btn" onclick="goToHome()">← Quitter</button>
+          <div class="menu-title">Paris 💰</div>
+        </div>
+
+        <h2 class="pmu-phase-title">Placez vos mises !</h2>
+
+        <div class="betting-container">
+          <div class="budget-display">
+            <div class="budget-amount" id="remainingBudget">5</div>
+            <div class="budget-label">gorgées restantes</div>
+          </div>
+
+          <div class="horses-betting" id="horseBetting"></div>
+
+          <button class="start-btn" onclick="startRace()">Lancer la course ! 🏁</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== COURSE PMU ===== -->
+    <div id="pmuRaceScreen" class="screen">
+      <div class="pmu-content">
+        <div class="header-bar">
+          <div class="menu-title">Course en cours 🏇</div>
+        </div>
+
+        <div class="hippodrome">
+          <div class="finish-line">🏁 ARRIVÉE 🏁</div>
+          <div class="track" id="raceTrack"></div>
+
+          <div class="race-controls">
+            <button class="race-btn" id="drawCardBtn" onclick="drawCard()">Tirer une carte 🎴</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RÉSULTATS PMU ===== -->
+    <div id="pmuResultsScreen" class="screen">
+      <div class="pmu-content">
+        <div class="header-bar">
+          <div class="menu-title">Résultats 🏆</div>
+        </div>
+
+        <div class="betting-container">
+          <h2 class="setup-title" id="winnerAnnounce"></h2>
+          <div id="resultsDisplay"></div>
+          <div class="race-controls">
+            <button class="race-btn" onclick="newRace()">Nouvelle course 🔄</button>
+            <button class="race-btn" onclick="goToHome()">Menu principal 🏠</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FIN PICOLO ===== -->
+    <div id="endScreen" class="screen">
+      <div class="end-content">
+        <div class="end-card">
+          <div class="trophy-icon">🏆</div>
+          <h2 class="end-title">Partie terminée !</h2>
+          <div class="end-score">30</div>
+          <p class="end-message">manches complétées</p>
+
+          <div class="end-buttons">
+            <button class="start-btn" onclick="restartPicolo()">Rejouer 🔄</button>
+            <button class="next-btn" onclick="goToPicoloMenu()">Changer de mode</button>
+            <button class="back-btn" style="width: 100%; padding: 14px;" onclick="goToHome()">Menu principal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let players = [];
+    let currentMode = '';
+    let currentRound = 0;
+    let usedCards = new Set();
+    const MAX_ROUNDS = 30;
+
+    let pmuPlayers = [];
+    let horses = [
+      { name: 'Cœur', icon: '❤️', color: '#e74c3c', position: 0, suit: 'hearts' },
+      { name: 'Carreau', icon: '♦️', color: '#e67e22', position: 0, suit: 'diamonds' },
+      { name: 'Trèfle', icon: '♣️', color: '#27ae60', position: 0, suit: 'clubs' },
+      { name: 'Pique', icon: '♠️', color: '#34495e', position: 0, suit: 'spades' }
+    ];
+    let bets = {};
+    let budget = 5;
+    let deck = [];
+    let obstacles = [];
+    const TRACK_LENGTH = 7;
+
+    const picoloModes = {
+      classic: {
+        cards: [
+          { category: 'Action', text: '{player1} distribue 3 gorgées', icon: '🍺' },
+          { category: 'Défi', text: '{player1} fait un compliment à {player2} ou boit 2 gorgées', icon: '💕' },
+          { category: 'Règle', text: "{player1} crée une règle. Celui qui l'oublie boit !", icon: '📜' },
+          { category: 'Action', text: 'Tous les célibataires boivent !', icon: '🍻' },
+          { category: 'Vote', text: 'Qui est le plus drôle ? Cette personne boit 2 gorgées', icon: '😂' },
+          { category: 'Défi', text: '{player1} et {player2} : Pierre-papier-ciseaux ! Le perdant boit 3', icon: '✊' },
+          { category: 'Action', text: 'Le dernier qui touche le sol boit 2 gorgées !', icon: '👇' },
+          { category: 'Waterfall', text: '{player1} lance une cascade ! Tout le monde boit', icon: '🌊' },
+          { category: 'Défi', text: '{player1} imite {player2} pendant 1 min ou boit 4 gorgées', icon: '🎭' },
+          { category: 'Question', text: '{player1} pose une question à {player2}. Pas de réponse = 3 gorgées', icon: '❓' },
+          { category: 'Règle', text: 'Interdiction de dire "je" ! Celui qui le dit boit', icon: '🚫' },
+          { category: 'Action', text: '{player1} choisit quelqu\'un pour un shot avec lui', icon: '🥃' },
+          { category: 'Défi', text: 'Battle danse {player1} vs {player2} ! Le perdant boit 3', icon: '💃' },
+          { category: 'Vote', text: 'Qui a le pire style ? Cette personne boit', icon: '👔' },
+          { category: 'Action', text: 'Tous ceux en bleu boivent !', icon: '👕' },
+          { category: 'Défi', text: '{player1} raconte son pire date ou boit 5 gorgées', icon: '😱' },
+          { category: 'Règle', text: 'Parlez en rimes ! Le premier qui oublie boit', icon: '📝' },
+          { category: 'Action', text: '{player1} est le maître pour 2 tours', icon: '👑' },
+          { category: 'Défi', text: 'Selfie ridicule ! Le pire boit 4 gorgées', icon: '📸' },
+          { category: 'Action', text: '{player1} distribue 5 gorgées comme il veut', icon: '🎯' }
+        ]
+      },
+      'truth-drink': {
+        cards: [
+          { category: 'Action ou Shot', text: "{player1} : Envoie 'je t'aime' à ton dernier contact ou 3 gorgées", icon: '📱' },
+          { category: 'Action ou Shot', text: '{player1} : 20 pompes ou 5 gorgées', icon: '💪' },
+          { category: 'Action ou Shot', text: '{player1} : Appelle un ex ou shot', icon: '☎️' },
+          { category: 'Action ou Shot', text: '{player1} : Story embarrassante ou 4 gorgées', icon: '📲' },
+          { category: 'Action ou Shot', text: '{player1} : Mange un truc bizarre ou 3 gorgées', icon: '🤢' },
+          { category: 'Action ou Shot', text: '{player1} : {player2} écrit un message sur ton tel ou shot', icon: '😈' },
+          { category: 'Action ou Shot', text: '{player1} : Chante une chanson ou 5 gorgées', icon: '🎤' },
+          { category: 'Action ou Shot', text: '{player1} : Danse sur la table ou 4 gorgées', icon: '🕺' },
+          { category: 'Action ou Shot', text: '{player1} : Lap dance à {player2} ou shot', icon: '😏' },
+          { category: 'Action ou Shot', text: '{player1} : Avoue ton dernier mensonge ou 3 gorgées', icon: '🤥' },
+          { category: 'Action ou Shot', text: '{player1} : Montre tes 3 dernières photos ou 4 gorgées', icon: '📷' },
+          { category: 'Action ou Shot', text: '{player1} : Complimente tout le monde ou 6 gorgées', icon: '💖' },
+          { category: 'Action ou Shot', text: '{player1} : Raconte un fantasme ou shot', icon: '🔥' },
+          { category: 'Action ou Shot', text: '{player1} : Instagram fouillé 2 min ou 5 gorgées', icon: '🔍' },
+          { category: 'Action ou Shot', text: '{player1} : Imite une célébrité. Échec = 3 gorgées', icon: '🎬' }
+        ]
+      },
+      'never-have-i': {
+        cards: [
+          { category: "Je n'ai jamais", text: "Je n'ai jamais embrassé quelqu'un ici", icon: '💋' },
+          { category: "Je n'ai jamais", text: "Je n'ai jamais menti sur mon âge", icon: '🎂' },
+          { category: "Je n'ai jamais", text: "Je n'ai jamais été arrêté", icon: '🚔' },
+          { category: "Je n'ai jamais", text: "Je n'ai jamais trompé", icon: '💔' },
+          { category: "Je n'ai jamais", text: "Je n'ai jamais volé", icon: '🛍️' },
+          { category: "Je n'ai jamais", text: "Je n'ai jamais fait de sexting", icon: '📱' },
+          { category: "Je n'ai jamais", text: "Je n'ai jamais été viré", icon: '💼' },
+          { category: "Je n'ai jamais", text: "Je n'ai jamais pleuré devant un film", icon: '😭' },
+          { category: "Je n'ai jamais", text: "Je n'ai jamais eu le béguin pour un prof", icon: '👨‍🏫' },
+          { category: "Je n'ai jamais", text: "Je n'ai jamais envoyé un nude", icon: '🔞' },
+          { category: "Je n'ai jamais", text: "Je n'ai jamais menti sur mon CV", icon: '📄' },
+          { category: "Je n'ai jamais", text: "Je n'ai jamais eu un plan à 3", icon: '😏' },
+          { category: "Je n'ai jamais", text: "Je n'ai jamais stalké un ex", icon: '👀' },
+          { category: "Je n'ai jamais", text: "Je n'ai jamais fait l'amour en public", icon: '🏞️' },
+          { category: "Je n'ai jamais", text: "Je n'ai jamais simulé", icon: '😮' },
+          { category: "Je n'ai jamais", text: "Je n'ai jamais eu le coup de foudre", icon: '⚡' },
+          { category: "Je n'ai jamais", text: "Je n'ai jamais ghosté", icon: '👻' },
+          { category: "Je n'ai jamais", text: "Je n'ai jamais été infidèle", icon: '💑' }
+        ]
+      },
+      'most-likely': {
+        cards: [
+          { category: 'Qui est le plus', text: 'Qui deviendra célèbre ?', icon: '🌟' },
+          { category: 'Qui est le plus', text: 'Qui finira en prison ?', icon: '⛓️' },
+          { category: 'Qui est le plus', text: 'Qui se mariera en premier ?', icon: '💍' },
+          { category: 'Qui est le plus', text: 'Qui pleure le plus facilement ?', icon: '😢' },
+          { category: 'Qui est le plus', text: 'Qui deviendra millionnaire ?', icon: '💰' },
+          { category: 'Qui est le plus', text: 'Qui survivrait à une apocalypse ?', icon: '🧟' },
+          { category: 'Qui est le plus', text: 'Qui sortira avec une célébrité ?', icon: '⭐' },
+          { category: 'Qui est le plus', text: 'Qui deviendra accro aux jeux ?', icon: '🎮' },
+          { category: 'Qui est le plus', text: 'Qui ratera son mariage ?', icon: '👰' },
+          { category: 'Qui est le plus', text: 'Qui finira avec 50 chats ?', icon: '🐱' },
+          { category: 'Qui est le plus', text: 'Qui gagnera un prix Nobel ?', icon: '🏆' },
+          { category: 'Qui est le plus', text: 'Qui deviendra influenceur ?', icon: '📸' },
+          { category: 'Qui est le plus', text: 'Qui trichera à un examen ?', icon: '📝' },
+          { category: 'Qui est le plus', text: 'Qui fera un scandale public ?', icon: '😱' },
+          { category: 'Qui est le plus', text: 'Qui deviendra végétarien ?', icon: '🥗' }
+        ]
+      },
+      king: {
+        cards: [
+          { category: 'Le Roi', text: '{player1} est ROI ! Crée une règle', icon: '👑' },
+          { category: 'La Reine', text: '{player1} est REINE ! Désigne 2 personnes pour un shot', icon: '👸' },
+          { category: 'Le Valet', text: '{player1} est VALET ! Invente un jeu', icon: '🃏' },
+          { category: "L'As", text: '{player1} est l\'AS ! Waterfall', icon: '🌊' },
+          { category: 'Le 10', text: '{player1} : Pose une question à tout le monde', icon: '❓' },
+          { category: 'Le 9', text: '{player1} : Catégorie au choix', icon: '📚' },
+          { category: 'Le 8', text: '{player1} : Choisis un partenaire de beuverie', icon: '🤝' },
+          { category: 'Le 7', text: '{player1} : Lève ta main !', icon: '✋' },
+          { category: 'Le 6', text: 'Tous les mecs boivent', icon: '👨' },
+          { category: 'Le 5', text: 'Toutes les filles boivent', icon: '👩' },
+          { category: 'Le 4', text: '{player1} : Main au sol !', icon: '👇' },
+          { category: 'Le 3', text: '{player1} boit 3 gorgées', icon: '🍺' },
+          { category: 'Le 2', text: '{player1} distribue 2 gorgées', icon: '👉' }
+        ]
+      },
+      viral: {
+        cards: [
+          { category: 'Défi TikTok', text: '{player1} : Danse TikTok ou 4 gorgées', icon: '💃' },
+          { category: 'Challenge', text: "{player1} : Don't Rush Challenge ou shot", icon: '🎬' },
+          { category: 'Trending', text: '{player1} : Lip sync parfait ou 3 gorgées', icon: '🎤' },
+          { category: 'Viral', text: '{player1} : Recrée un meme. Échec = 5 gorgées', icon: '😂' },
+          { category: 'Défi TikTok', text: 'Renegade dance ! Le pire boit un shot', icon: '🕺' },
+          { category: 'Challenge', text: '{player1} : Savage Challenge ou 4 gorgées', icon: '💅' },
+          { category: 'Trending', text: '{player1} : Imite un influenceur', icon: '📱' },
+          { category: 'Viral', text: '{player1} et {player2} : Duet ou 3 gorgées chacun', icon: '🎭' },
+          { category: 'Défi TikTok', text: 'Battle transitions {player1} vs {player2}', icon: '✨' },
+          { category: 'Challenge', text: '{player1} : Wipe It Down ou 5 gorgées', icon: '🪞' },
+          { category: 'Trending', text: 'Say So dance ! Le dernier boit un shot', icon: '🎵' },
+          { category: 'Viral', text: '{player1} : POV dramatique. Échec = 4 gorgées', icon: '🎥' },
+          { category: 'Défi TikTok', text: '{player1} : Transition outfit ou shot', icon: '👗' },
+          { category: 'Challenge', text: 'Vote : meilleur Insta ? Le perdant boit', icon: '📸' },
+          { category: 'Viral', text: '{player1} : Scène Euphoria ou 6 gorgées', icon: '💜' }
+        ]
+      }
+    };
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function goToHome() {
+      showScreen('homeScreen');
+    }
+
+    function goToPicoloMenu() {
+      showScreen('picoloMenuScreen');
+    }
+
+    function goToPMU() {
+      pmuPlayers = [];
+      document.getElementById('pmuPlayersList').innerHTML = '';
+      document.getElementById('pmuStartBtn').style.display = 'none';
+      showScreen('pmuSetupScreen');
+    }
+
+    function selectPicoloMode(mode) {
+      currentMode = mode;
+      players = [];
+      usedCards = new Set();
+      document.getElementById('playersList').innerHTML = '';
+      document.getElementById('startBtn').style.display = 'none';
+      showScreen('setupScreen');
+    }
+
+    function addPlayer() {
+      const input = document.getElementById('playerInput');
+      const name = input.value.trim();
+
+      if (name && !players.includes(name)) {
+        players.push(name);
+        updatePlayersList();
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    function handleEnter(e) {
+      if (e.key === 'Enter') addPlayer();
+    }
+
+    function removePlayer(index) {
+      players.splice(index, 1);
+      updatePlayersList();
+    }
+
+    function updatePlayersList() {
+      const list = document.getElementById('playersList');
+      list.innerHTML = players
+        .map((p, i) => `<div class="player-tag">${p} <span class="remove-player" onclick="removePlayer(${i})">✕</span></div>`)
+        .join('');
+
+      document.getElementById('startBtn').style.display = players.length >= 2 ? 'block' : 'none';
+    }
+
+    function startPicolo() {
+      if (players.length < 2) {
+        alert('Il faut au moins 2 joueurs !');
+        return;
+      }
+
+      currentRound = 0;
+      usedCards = new Set();
+      showScreen('picoloGameScreen');
+      nextCard();
+    }
+
+    function nextCard() {
+      currentRound++;
+
+      if (currentRound > MAX_ROUNDS) {
+        showScreen('endScreen');
+        return;
+      }
+
+      document.getElementById('roundInfo').textContent = `Tour ${currentRound}/${MAX_ROUNDS}`;
+
+      const cards = picoloModes[currentMode].cards;
+      let card;
+      let attempts = 0;
+
+      do {
+        card = cards[Math.floor(Math.random() * cards.length)];
+        attempts++;
+        if (attempts > 50) usedCards.clear();
+      } while (usedCards.has(card.text) && attempts <= 50);
+
+      usedCards.add(card.text);
+
+      let text = card.text;
+      const p1 = players[Math.floor(Math.random() * players.length)];
+      let p2 = players[Math.floor(Math.random() * players.length)];
+      while (p2 === p1 && players.length > 1) {
+        p2 = players[Math.floor(Math.random() * players.length)];
+      }
+
+      text = text.replace('{player1}', `<span class="player-highlight">${p1}</span>`);
+      text = text.replace('{player2}', `<span class="player-highlight">${p2}</span>`);
+
+      document.getElementById('cardIcon').textContent = card.icon;
+      document.getElementById('cardCategory').textContent = card.category;
+      document.getElementById('cardText').innerHTML = text;
+    }
+
+    function confirmExit() {
+      if (confirm('Quitter la partie ?')) {
+        goToPicoloMenu();
+      }
+    }
+
+    function restartPicolo() {
+      currentRound = 0;
+      usedCards = new Set();
+      showScreen('picoloGameScreen');
+      nextCard();
+    }
+
+    function addPMUPlayer() {
+      const input = document.getElementById('pmuPlayerInput');
+      const name = input.value.trim();
+
+      if (name && !pmuPlayers.includes(name)) {
+        pmuPlayers.push(name);
+        updatePMUPlayersList();
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    function handlePMUEnter(e) {
+      if (e.key === 'Enter') addPMUPlayer();
+    }
+
+    function removePMUPlayer(index) {
+      pmuPlayers.splice(index, 1);
+      updatePMUPlayersList();
+    }
+
+    function updatePMUPlayersList() {
+      const list = document.getElementById('pmuPlayersList');
+      list.innerHTML = pmuPlayers
+        .map((p, i) => `<div class="player-tag">${p} <span class="remove-player" onclick="removePMUPlayer(${i})">✕</span></div>`)
+        .join('');
+
+      document.getElementById('pmuStartBtn').style.display = pmuPlayers.length >= 2 ? 'block' : 'none';
+    }
+
+    function startPMU() {
+      if (pmuPlayers.length < 2) {
+        alert('Il faut au moins 2 joueurs !');
+        return;
+      }
+
+      resetRace();
+      showScreen('pmuBettingScreen');
+      displayBettingInterface();
+    }
+
+    function resetRace() {
+      horses.forEach((h) => (h.position = 0));
+      bets = {};
+      pmuPlayers.forEach((p) => (bets[p] = {}));
+      budget = 5;
+      createDeck();
+      obstacles = [];
+      for (let i = 1; i <= TRACK_LENGTH - 1; i++) {
+        obstacles.push({ position: i, revealed: false, suit: null });
+      }
+    }
+
+    function createDeck() {
+      deck = [];
+      const suits = ['hearts', 'diamonds', 'clubs', 'spades'];
+      const values = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+      suits.forEach((suit) => {
+        values.forEach((val) => {
+          deck.push({ suit, value: val });
+        });
+      });
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+    }
+
+    function displayBettingInterface() {
+      const container = document.getElementById('horseBetting');
+      let html = '';
+
+      horses.forEach((horse) => {
+        html += `
+          <div class="horse-bet-card" id="bet-${horse.suit}">
+            <div class="horse-icon">${horse.icon}</div>
+            <div class="horse-name">${horse.name}</div>
+            <div class="bet-controls">
+              <button class="bet-btn" onclick="changeBet('${horse.suit}', -1)">-</button>
+              <div class="bet-amount" id="bet-amount-${horse.suit}">0</div>
+              <button class="bet-btn" onclick="changeBet('${horse.suit}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      updateBudgetDisplay();
+    }
+
+    function changeBet(suit, change) {
+      const currentBet = parseInt(document.getElementById(`bet-amount-${suit}`).textContent);
+      const newBet = Math.max(0, currentBet + change);
+
+      const totalBets = getTotalBets() - currentBet;
+      if (totalBets + newBet <= 5) {
+        document.getElementById(`bet-amount-${suit}`).textContent = newBet;
+        updateBudgetDisplay();
+
+        if (newBet > 0) {
+          document.getElementById(`bet-${suit}`).classList.add('selected');
+        } else {
+          document.getElementById(`bet-${suit}`).classList.remove('selected');
+        }
+      }
+    }
+
+    function getTotalBets() {
+      let total = 0;
+      horses.forEach((h) => {
+        total += parseInt(document.getElementById(`bet-amount-${h.suit}`).textContent);
+      });
+      return total;
+    }
+
+    function updateBudgetDisplay() {
+      const remaining = 5 - getTotalBets();
+      document.getElementById('remainingBudget').textContent = remaining;
+    }
+
+    function startRace() {
+      const total = getTotalBets();
+      if (total === 0) {
+        alert('Place au moins une mise !');
+        return;
+      }
+
+      horses.forEach((h) => {
+        const bet = parseInt(document.getElementById(`bet-amount-${h.suit}`).textContent);
+        pmuPlayers.forEach((p) => {
+          bets[p][h.suit] = bet;
+        });
+      });
+
+      showScreen('pmuRaceScreen');
+      displayRaceTrack();
+    }
+
+    function displayRaceTrack() {
+      const track = document.getElementById('raceTrack');
+      let html = '';
+
+      horses.forEach((horse, index) => {
+        html += `
+          <div class="race-lane">
+            <div class="lane-track">
+              <div class="horse-runner" id="horse-${horse.suit}" style="left: 0%;">${horse.icon}</div>
+        `;
+
+        obstacles.forEach((obs, obsIndex) => {
+          const leftPos = (obs.position / TRACK_LENGTH) * 100;
+          html += `<div class="obstacle-card" id="obstacle-${index}-${obsIndex}" style="left: ${leftPos}%">🎴</div>`;
+        });
+
+        html += `</div></div>`;
+      });
+
+      track.innerHTML = html;
+    }
+
+    function drawCard() {
+      if (deck.length === 0) {
+        alert('Plus de cartes !');
+        return;
+      }
+
+      const card = deck.pop();
+      const horse = horses.find((h) => h.suit === card.suit);
+
+      if (horse) {
+        horse.position++;
+        updateHorsePosition(horse);
+
+        if (horse.position >= TRACK_LENGTH) {
+          setTimeout(() => announceWinner(horse), 500);
+          return;
+        }
+
+        checkObstacles();
+      }
+    }
+
+    function updateHorsePosition(horse) {
+      const element = document.getElementById(`horse-${horse.suit}`);
+      const leftPos = (horse.position / TRACK_LENGTH) * 100;
+      element.style.left = `${leftPos}%`;
+    }
+
+    function checkObstacles() {
+      const minPosition = Math.min(...horses.map((h) => h.position));
+
+      obstacles.forEach((obs, obsIndex) => {
+        if (!obs.revealed && minPosition > obs.position) {
+          obs.revealed = true;
+
+          if (deck.length > 0) {
+            const card = deck.pop();
+            obs.suit = card.suit;
+
+            const horse = horses.find((h) => h.suit === card.suit);
+            if (horse && horse.position > 0) {
+              horse.position--;
+              updateHorsePosition(horse);
+            }
+
+            horses.forEach((h, hIndex) => {
+              const obsElement = document.getElementById(`obstacle-${hIndex}-${obsIndex}`);
+              if (obsElement) {
+                obsElement.textContent = horses.find((ho) => ho.suit === card.suit).icon;
+              }
+            });
+          }
+        }
+      });
+    }
+
+    function announceWinner(winner) {
+      document.getElementById('winnerAnnounce').innerHTML = `🏆 ${winner.icon} ${winner.name} gagne ! 🏆`;
+
+      let resultsHTML = '<div style="margin: 20px 0; display: grid; gap: 12px;">';
+
+      pmuPlayers.forEach((player) => {
+        const playerBet = bets[player][winner.suit] || 0;
+        if (playerBet > 0) {
+          resultsHTML += `
+            <div style="background: linear-gradient(120deg, #22c55e, #22d3ee); color: #0f172a; padding: 16px; border-radius: 16px; font-weight: 600;">
+              <strong>${player}</strong> distribue <strong>${playerBet}</strong> gorgées !
+            </div>
+          `;
+        } else {
+          resultsHTML += `
+            <div style="background: linear-gradient(120deg, #f97316, #ef4444); color: white; padding: 16px; border-radius: 16px; font-weight: 600;">
+              <strong>${player}</strong> n'a pas parié et doit boire <strong>3</strong> gorgées !
+            </div>
+          `;
+        }
+      });
+
+      resultsHTML += '</div>';
+      document.getElementById('resultsDisplay').innerHTML = resultsHTML;
+
+      showScreen('pmuResultsScreen');
+    }
+
+    function newRace() {
+      resetRace();
+      showScreen('pmuBettingScreen');
+      displayBettingInterface();
+    }
+  </script>
+</body>
+</html>
