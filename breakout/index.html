@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casse-briques (Breakout)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <div class="ui-layer" id="uiLayer">
+            <h1 id="gameTitle">CASSE-BRIQUES</h1>
+            <p id="finalScore" style="display:none;">Score: 0</p>
+            <button id="startBtn">Commencer</button>
+            <button id="restartBtn" style="display:none;">Rejouer</button>
+        </div>
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div class="hud">
+            <span>Score: <span id="score">0</span></span>
+            <span>Vies: <span id="lives">3</span></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
